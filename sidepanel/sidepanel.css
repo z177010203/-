@@ -1,0 +1,71 @@
+/* 职鲸 v5 — Side Panel 样式 */
+:root {
+  --green: #0ea5e9; --green-dark: #0284c7; --green-bg: #f0f9ff; --green-border: #bae6fd;
+  --blue: #3b82f6; --blue-bg: #eff6ff; --amber: #f59e0b; --amber-bg: #fffbeb;
+  --red: #ef4444; --red-bg: #fef2f2; --ink: #172033; --muted: #667085;
+  --line: #e4e7ec; --bg: #f7f9fc; --card-bg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --green: #38bdf8; --green-dark: #0ea5e9; --green-bg: #0c1929; --green-border: #1e3a5f; --blue-bg: #172554; --amber-bg: #451a03; --red-bg: #450a0a; --ink: #e5e7eb; --muted: #9ca3af; --line: #374151; --bg: #111827; --card-bg: #1f2937; }
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); font-size: 14px; line-height: 1.6; min-width: 360px; max-width: 520px; margin: 0 auto; }
+header { display: flex; align-items: center; gap: 10px; padding: 18px 18px 12px; }
+header h1 { font-size: 18px; } header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+nav { display: flex; gap: 4px; border-bottom: 1px solid var(--line); padding: 0 18px; overflow-x: auto; }
+.tab { padding: 9px 12px 10px; border: 0; background: none; color: var(--muted); font-size: 13px; font-family: inherit; cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; }
+.tab.active { color: var(--green); font-weight: 700; border-bottom-color: var(--green); } .tab:hover { color: var(--ink); }
+.page { display: none; padding: 16px 18px 24px; } .page.active { display: block; }
+.card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.job-card { margin: 12px 0; } .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; background: var(--green-bg); color: var(--green-dark); font-size: 11px; font-weight: 700; }
+.job-card h2 { font-size: 16px; margin: 10px 0 5px; } .job-card p { font-size: 13px; color: var(--muted); }
+.expandable { margin: 8px 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-bg); }
+.expandable summary { cursor: pointer; color: var(--blue); font-size: 13px; font-weight: 700; }
+.expandable pre { margin-top: 8px; max-height: 260px; overflow-y: auto; font-size: 12px; white-space: pre-wrap; color: var(--muted); background: var(--bg); padding: 10px; border-radius: 8px; }
+button { font-family: inherit; cursor: pointer; }
+.primary, .secondary { border-radius: 9px; padding: 10px 14px; font-weight: 700; font-size: 13px; }
+.primary { width: 100%; border: 0; background: var(--green); color: #fff; } .primary:hover { background: var(--green-dark); } .primary:disabled { opacity: .55; }
+.secondary { border: 1px solid #bae6fd; background: var(--card-bg); color: var(--green); } .secondary:hover { background: var(--green-bg); } .secondary:disabled { opacity: .5; }
+.text-btn { border: 0; background: none; color: var(--blue); font-size: 12px; padding: 4px 0; font-weight: 600; }
+.row { display: flex; gap: 8px; } .row > * { flex: 1; }
+.tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.tool-card { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-bg); cursor: pointer; transition: border-color .15s; }
+.tool-card:hover { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-bg); }
+.tool-card .emoji { font-size: 24px; } .tool-card .name { font-weight: 700; font-size: 13px; } .tool-card .desc { font-size: 11px; color: var(--muted); }
+.form-group { margin: 14px 0; } .form-group label { display: block; font-size: 13px; font-weight: 650; margin-bottom: 5px; }
+input, textarea, select { width: 100%; border: 1px solid #d0d5dd; border-radius: 9px; padding: 9px 10px; background: var(--card-bg); font: 13px/1.5 inherit; color: var(--ink); }
+textarea { resize: vertical; min-height: 80px; } select { cursor: pointer; }
+.hint { font-size: 12px; color: var(--muted); margin: 6px 0; }
+.resume-upload { display: inline-flex; align-items: center; margin: 8px 0 6px; padding: 9px 12px; border: 1px solid #bae6fd; border-radius: 9px; background: var(--card-bg); color: var(--green); cursor: pointer; font-size: 13px; }
+.resume-upload:hover { background: var(--green-bg); } .resume-upload input { display: none; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+.progress-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.progress-step { padding: 4px 10px; border-radius: 12px; font-size: 12px; background: var(--card-bg); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.progress-step.done { background: var(--green-bg); border-color: var(--green); color: var(--green-dark); }
+.progress-step.active { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .6; } }
+.status-line { font-size: 13px; color: var(--muted); margin-bottom: 12px; padding: 8px 12px; background: var(--card-bg); border-radius: 8px; border: 1px solid var(--line); display: flex; align-items: center; gap: 8px; }
+.spinner { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--green); border-radius: 50%; animation: spin .6s linear infinite; flex-shrink: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.result { animation: fadeIn .3s; background: var(--card-bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 12px; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.result h1 { font-size: 18px; margin: 18px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.result h2 { font-size: 16px; margin: 16px 0 8px; } .result h3 { font-size: 14px; margin: 12px 0 6px; color: var(--blue); }
+.result table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
+.result th, .result td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+.result th { background: var(--bg); font-weight: 700; } .result code { background: var(--bg); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+.result pre { background: var(--bg); padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; margin: 8px 0; }
+.result blockquote { border-left: 3px solid var(--green); padding: 4px 12px; margin: 8px 0; color: var(--muted); }
+.greeting-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+.greeting-card .style-label { display: inline-block; padding: 2px 8px; border-radius: 99px; background: var(--green-bg); color: var(--green-dark); font-size: 11px; font-weight: 700; margin-bottom: 8px; }
+.greeting-card .text { font-size: 13px; line-height: 1.7; white-space: pre-wrap; margin-bottom: 10px; }
+.greeting-card .actions { display: flex; gap: 8px; }
+.greeting-card .actions button { padding: 5px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card-bg); font-size: 12px; cursor: pointer; color: var(--muted); }
+.greeting-card .actions button.copy-btn { color: var(--green-dark); border-color: var(--green-border); }
+.greeting-card .actions button.copy-btn:hover { background: var(--green-bg); }
+.history-list { display: grid; gap: 6px; } .history-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card-bg); cursor: pointer; font-size: 13px; }
+.history-item:hover { border-color: var(--green); } .history-item .mode { font-weight: 700; } .history-item .time { font-size: 11px; color: var(--muted); }
+#toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 12px); max-width: 90%; padding: 10px 14px; border-radius: 8px; background: #172033; color: #fff; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 999; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+.hidden { display: none !important; }
+.greeting-card .edit-area { width: 100%; min-height: 80px; margin: 8px 0; font-size: 13px; line-height: 1.7; }
