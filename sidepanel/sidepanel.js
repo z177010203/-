@@ -508,6 +508,12 @@ async function updateLicenseFooter() {
 }
 
 async function deactivateLicense() {
+  await chrome.storage.local.remove('zhiwhale_license');
+  updateLicenseUI();
+  updateGreetingReqsUI();
+  updateLicenseFooter();
+  toast('已退出登录，可重新激活或升级档位');
+}
 
 async function updateGreetingReqsUI() {
   const tier = await LICENSE.getTier();
@@ -734,6 +740,7 @@ function htmlToMarkdown(html) {
   let md = html.replace(/<h1>(.*?)<\/h1>/gi,'# $1\n\n').replace(/<h2>(.*?)<\/h2>/gi,'## $1\n\n').replace(/<h3>(.*?)<\/h3>/gi,'### $1\n\n').replace(/<h4>(.*?)<\/h4>/gi,'#### $1\n\n').replace(/<strong>(.*?)<\/strong>/gi,'**$1**').replace(/<em>(.*?)<\/em>/gi,'*$1*').replace(/<code>(.*?)<\/code>/gi,'`$1`').replace(/<pre><code>(.*?)<\/code><\/pre>/gi,'```\n$1\n```\n').replace(/<blockquote>(.*?)<\/blockquote>/gi,'> $1\n').replace(/<li>(.*?)<\/li>/gi,'- $1\n').replace(/<hr>/gi,'---\n').replace(/<br>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"');
   return md.replace(/\n{3,}/g,'\n\n').trim();
 }
+
 
 
 
