@@ -4,7 +4,7 @@
   "version": "0.1.1",
   "description": "AI 驱动的 JD 解析、简历匹配、面试准备、薪资评估、岗位推荐、招呼语生成、公司背调。自带 LLM 直连，零外部依赖。",
   "author": "睡好好 (2927806910@qq.com)",
-  "homepage_url": "https://github.com/z177010203/zhiweile",
+  "homepage_url": "https://github.com/z177010203/-",
 
   "icons": {
     "16": "icons/icon-16.png",

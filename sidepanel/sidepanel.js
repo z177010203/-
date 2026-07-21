@@ -460,7 +460,7 @@ function parseVer(v) { return String(v).replace(/^v/, '').split('.').map(Number)
 function isNewer(a, b) { const pa = parseVer(a), pb = parseVer(b); for (let i = 0; i < 3; i++) { if ((pa[i] || 0) > (pb[i] || 0)) return true; if ((pa[i] || 0) < (pb[i] || 0)) return false; } return false; }
 
 async function checkUpdate(showStatus = false) {
-  const updateUrl = config.updateUrl || 'https://raw.githubusercontent.com/z177010203/zhiweile/main/%E8%81%8C%E9%B2%B8-AI%E6%B1%82%E8%81%8C%E5%B7%A5%E5%85%B7%EF%BC%88%E7%9D%A1%E5%A5%BD%E5%A5%BD%EF%BC%89/version.json';
+  const updateUrl = config.updateUrl || 'https://raw.githubusercontent.com/z177010203/-/main/version.json';
   const current = chrome.runtime.getManifest().version;
   // 显示当前版本
   const verEl = document.getElementById('currentVer');
