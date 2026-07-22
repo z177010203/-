@@ -1,7 +1,8 @@
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "date": "2026-07-22",
-  "notes": "v0.0.2 · 新增批量招呼语 · 列表页自动收集 · 简历模板3套 · 招呼语自定义付费 · 防分享水印 · 更新检查按钮",
+  "users": 0,
+  "notes": "v0.1.2 · 全新简历模板3套 · 用户规模展示 · 界面细节优化",
   "download": "https://github.com/z177010203/-/releases/latest",
   "minVersion": "5.0.0"
 }
