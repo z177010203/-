@@ -1,8 +1,8 @@
 {
-  "version": "0.1.2",
+  "version": "0.1.3",
   "date": "2026-07-22",
   "users": 0,
-  "notes": "v0.1.2 · 全新简历模板3套 · 用户规模展示 · 界面细节优化",
+  "notes": "v0.1.3 · 简历模板全新设计 · JD提取智能评分 · 招呼语分条格式 · 收集列表JD预览 · 多项bug修复",
   "download": "https://github.com/z177010203/-/releases/latest",
   "minVersion": "5.0.0"
 }
